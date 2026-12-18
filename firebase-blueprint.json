@@ -1,0 +1,300 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile, accessibility preferences, and privacy consent settings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email address from verified identity provider.",
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "format": "uri",
+          "description": "Profile avatar URL.",
+          "maxLength": 500
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "description": "Preferred communication language for AETHER Core.",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "theme": {
+          "type": "string",
+          "description": "Preferred interface color theme.",
+          "enum": ["dark", "light"]
+        },
+        "reducedMotion": {
+          "type": "boolean",
+          "description": "Accessibility preference to minimize visual motion."
+        },
+        "memoryRetentionConsent": {
+          "type": "boolean",
+          "description": "Consent to persist conversation threads in Firestore."
+        },
+        "dataProcessingConsent": {
+          "type": "boolean",
+          "description": "Explicit user consent for AI processing of submitted prompts."
+        },
+        "consentUpdatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest consent change."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "preferredLanguage",
+        "theme",
+        "reducedMotion",
+        "memoryRetentionConsent",
+        "dataProcessingConsent",
+        "consentUpdatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A multi-turn AETHER Core conversation thread owned by a single user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the conversation owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable conversation title.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "moduleContext": {
+          "type": "string",
+          "description": "Active AETHER module scope for the thread.",
+          "enum": [
+            "core",
+            "learning",
+            "health",
+            "safety",
+            "communication",
+            "environment",
+            "resources",
+            "decisions",
+            "earth"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "description": "Target response language for the thread.",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Number of persisted messages in the thread."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Short preview of the latest message.",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "moduleContext",
+        "language",
+        "messageCount",
+        "lastMessagePreview",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual user or AETHER Core message with structured reasoning fields.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the message owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Parent conversation document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "description": "Message author role.",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "description": "Primary natural language message content.",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "intent": {
+          "type": "string",
+          "description": "Identified user intent summary.",
+          "maxLength": 300
+        },
+        "reasoningSummary": {
+          "type": "string",
+          "description": "Plain-language explanation of AI reasoning.",
+          "maxLength": 2000
+        },
+        "steps": {
+          "type": "array",
+          "description": "Structured step-by-step breakdown."
+        },
+        "uncertaintyNote": {
+          "type": "string",
+          "description": "Explicit uncertainty or limitation disclosure.",
+          "maxLength": 1000
+        },
+        "recommendedActions": {
+          "type": "array",
+          "description": "Suggested next user actions."
+        },
+        "requiresConfirmation": {
+          "type": "boolean",
+          "description": "Indicates if consequential action confirmation was requested."
+        },
+        "modelUsed": {
+          "type": "string",
+          "description": "Identifier of the Gemini model that generated the response.",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "conversationId",
+        "role",
+        "content",
+        "createdAt"
+      ]
+    },
+    "ActivityEvent": {
+      "title": "ActivityEvent",
+      "description": "Auditable log of user actions such as sessions, privacy changes, and data exports.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the event owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "description": "Activity category.",
+          "enum": ["conversation", "privacy", "export", "system"]
+        },
+        "action": {
+          "type": "string",
+          "description": "Short action title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "detail": {
+          "type": "string",
+          "description": "Contextual summary of the activity.",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the activity."
+        }
+      },
+      "required": [
+        "ownerId",
+        "category",
+        "action",
+        "detail",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profile, accessibility settings, and privacy consents."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": {
+        "$ref": "#/entities/Conversation"
+      },
+      "description": "User-owned AETHER Core conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessage"
+      },
+      "description": "Messages belonging to a user-owned conversation."
+    },
+    "/users/{userId}/activity/{activityId}": {
+      "schema": {
+        "$ref": "#/entities/ActivityEvent"
+      },
+      "description": "User-owned activity and privacy audit trail."
+    }
+  }
+}
